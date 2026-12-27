@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:title" content="PyNova 派諾瓦｜從零開始學 Python">
+<meta name="description" content="PyNova 派諾瓦｜從零開始學 Python。17 個繁體中文教學章節，包含 Python 基礎觀念、程式範例與實作練習。">
+<meta name="theme-color" content="#080d18">
+<link rel="icon" type="image/png" sizes="256x256" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAAHCklEQVR42u3dPW5TXRCA4eTKSDT0sAsKKtaAkGAFNFSsh4qGFSQSYg1UFOyCRVBAhYCQxPfn3HNnzjxP+QnxObbnPXONY18+fPT45wVQ0uQuAAEABAAQAEAAAAEABAAYzanSD/v863ePOLN8efakxM95OeIbgQw6wlAsAIYeMSgWAEOPGBQLgKFHDAoGoMXgf3v9wrOTWZ5efS4RgvABWDv4hp0oUYgcgrABWDr4Bp7oQYgYgnABWDL4hp6MMYgUglABmDv8Bp/sIYgSgRABMPgIQdEAzBl+g8/IITgyAocG4NzwG3yqhOCoCBwSAIOPEMQIwWT4oZ9zz+/e73SdDD/UjUC3S4D7fiiDj0uCYy4HJsMPMbeBHpvAZPihbgQmww91IzAZfqgbgcnwQ90ITFF+OKD/nDQPwF2VMvywPQKtt4DJ8EPdCEyGH+pGwFeDQWFNAuD0h5xbwGT4oW4Epp43Fog1V5sC4Ft64Hhb5rD5BuD0hzxbwOoAOP0h/xbQdANw+kOuLWBVAJz+MMYW0GwDcPpDvi1gcQCc/jDOFtBkA3D6Q84twO8CQGGLAnDbeuH0h1hbwJLLgJO78I8l3/Ee/ZLp/ZvrcPfvu4+vPMmCEYCOg3/z/9cqBBGHfe7tFIVjzf5moBHX/96D33IjyDL0NoTjnstzvlno5A6LcVvmRmDEwb/5swmBS4Aywz83AiMPvhAEvwQY6UM/Ig7/ffdppcF3adD+eX3uMuDU6onKPqcgNoK587jmcCv1RqDop//v22j4RdFrAAW9/fTDnWAb6KrMBhD99Df8tgEBcPIjArEC4P3/hl8EcljzewE2AMMvAjYADL8ICACGXwQEAMMvAgKA4RcBAcDwi4AAAAKA098WIAAYfhEQAEAAcPrbAgQAEACc/rYAAQAEwOmPLUAAAAFw+mMLEAAgAp8KPLAjPznXSSsA1v9iQ3/X7YgWg/dvrn2suEsAJ37124UNwOB3vo0uDWwAFD5dbQMCQPFhEgEBGI5//8/FpYgAOP3dfgFwFxgeP4cAAAIACADWZj+PAAACAAgAIACAAAACAAgAIACAAAACAAgAIAA0MdoHWfhgDgEYwoeXD9wJifglJAEAAXAXWJv9HAKA4XH7BQAQAFbp/UJg1lP06NvtBUABcCng9nLhuwGHikDkk83g2wBcBhQdski3y/pvAyhzSXDkk92JLwClt4AI3xVoCJ3+LgEAAaj0WgBOfwEABMAWgNNfAAABsAU4/REAETD8CAAIALYAp78AIAKGXwAQAcMvAIiA4RcARMDwCwAiYPgFABEw/AKACBh+AUAEDH96PhEoYAQifJqQwbcBYBsw/DYAjnyy+1w/gy8AnvwlQ2DwBYCCITD4AkDBEBh8AWDFsGSOgaEXAHYYoohRMOwCgGEjEO8DAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAAQAEAAAAEABAD4x8ldQGVPrz6f/TPfXr8QAKg09Hf9+dFiIAAY/BV/xygh8BoAhj/A3ycAkGT4R4qAAGD4C0dAADD8hSMgABj+whEQAAx/4QgIAIa/cAQEAAoTAJz+hbcAAQAbACAAYP0vdRkgAGADAAQAEABAAAABAAQAEABAACCUaB/SmeVDQ88G4MuzJ//9t1E+EBFGcttc3ja/NgCgVgAyfY77yN9EU+F+y/T42QDABuCEcBs9xhUfv9UB8EIgIhBn+NfO46wAnHsl0ZPD6V/9voz42M2Z28mTw23yONd97CZPDrfF41z3sbt8+Ojxz7l/+PnX70M+eY96PcPg536Mozx+a94AVH4DuPlA9nwwe///aD+sozx+J08NJ3K1x3fLNjDac2TRJcDIlwG4NMg49FvWfxsAtoLih1eT1wC8KQhibi/NAzDSm4JgNEvns9m/AtgCINfpvzoAtgDIf/o33QBsAZDr9N8UAFsA5D79m28AtgDIc/pvDoAtAPKe/rtsALYAyHH6NwnAXfURAdh/+Ldu4U02ABGAfMO/2yUAkEOzANgCINfp33wDEAHIM/y7XAKIAOQY/u6vAYgAxJqTXQJwX6VEANYN/x5vvNttAxABiD38u18CiADEHf4urwGIAMQc/i4BEAGIOfwXFys+FnyL2z5S/G8+XhyD32/4u20Ac38o2wCGv++v2Xf/XQARwPDHGP7ulwAuCTD4MQY/RADmREAIGHnwjxz+EAGYGwEhYLTBP3r4wwRACDD4ArAoAkJAxsGPNPwhA7AmBGJA9KGPNvjhA7A2BIJAlIGPPPhpArA1BKJAz2HPMvjpAtAyBLCnTF+Yky4AYoChFwAxwNALgBhg6AVAGDDoAgAs46vBQAAAAQAEABAAQACAUf0CRJEjrkyP1ZcAAAAASUVORK5CYII=">
+<title>PyNova 派諾瓦｜從零開始學 Python</title>
+<style>
+:root{--bg:#080d18;--panel:#101a2b;--panel2:#142238;--line:#263955;--text:#e8f0ff;--muted:#9db0ca;--cyan:#42d9ff;--purple:#a78bfa;--green:#5ee6ad;--orange:#ffbd69;--shadow:0 18px 55px #0006}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:radial-gradient(circle at 80% 0%,#18294a 0,transparent 32%),var(--bg);color:var(--text);font:16px/1.75 "Segoe UI","Noto Sans TC",sans-serif}
+a{color:var(--cyan)}code,pre{font-family:Consolas,"Cascadia Code",monospace}code{color:#9fe8ff;background:#0b1423;padding:2px 6px;border-radius:6px}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;overflow:auto;padding:24px 18px;background:#0a1220eF;border-right:1px solid var(--line);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:12px;margin:0 8px 22px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--purple));display:grid;place-items:center;color:#07101d;font-weight:900;font-size:20px;box-shadow:0 0 25px #42d9ff55}.brand strong{display:block;font-size:18px;letter-spacing:1px}.brand small{color:var(--muted)}
+.progressbox{padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:20px}.progressline{height:7px;background:#26364e;border-radius:9px;overflow:hidden;margin-top:9px}.progressline span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:.3s}
+.navlabel{font-size:11px;letter-spacing:2px;color:#7186a5;margin:18px 10px 8px}.nav a{display:flex;gap:10px;align-items:center;text-decoration:none;color:#aebed4;padding:8px 10px;border-radius:9px;font-size:13px;margin:2px 0;transition:.2s}.nav a:hover,.nav a.active{background:#1b2c45;color:white}.nav a.active{box-shadow:inset 3px 0 var(--cyan)}.nav .num{color:#6f8aa9;font:11px monospace;min-width:22px}
+main{max-width:1120px;width:100%;padding:48px 6vw 100px;margin:auto}
+.hero{padding:42px 40px;border:1px solid #294263;border-radius:24px;background:linear-gradient(125deg,#13253eE8,#171b35E8);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"</>";position:absolute;right:30px;bottom:-35px;font:900 150px monospace;color:#ffffff08;transform:rotate(-10deg)}
+.eyebrow{color:var(--cyan);letter-spacing:3px;font-size:12px;font-weight:700}.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.1;margin:12px 0}.hero h1 span{background:linear-gradient(90deg,var(--cyan),var(--purple));background-clip:text;color:transparent}.hero p{color:#b8c8df;max-width:720px;font-size:17px}
+.pills{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.pill{border:1px solid #395271;color:#c8d8ed;padding:5px 11px;border-radius:99px;font-size:12px;background:#0c1828}
+section{margin-top:56px;scroll-margin-top:24px}.chapter-head{display:flex;align-items:flex-start;gap:18px;margin-bottom:20px}.chapter-no{font:700 14px monospace;color:var(--cyan);border:1px solid #2d6480;border-radius:10px;padding:8px 10px;background:#0d2231}.chapter-head h2{font-size:29px;line-height:1.25;margin:0 0 7px}.chapter-head p{margin:0;color:var(--muted)}
+.card{background:linear-gradient(145deg,#111d30,#0e1929);border:1px solid var(--line);border-radius:16px;padding:22px;margin:14px 0;box-shadow:0 8px 28px #0002}
+.card h3{margin:0 0 10px;font-size:18px;color:#dceaff}.card h4{margin:17px 0 6px;color:#a9dfff}.muted{color:var(--muted)}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.callout{border-left:3px solid var(--cyan);background:#10263a;padding:13px 16px;border-radius:0 10px 10px 0;margin:14px 0;color:#c9e7f7}.warn{border-left-color:var(--orange);background:#2b2118;color:#f5d7ad}.good{border-left-color:var(--green);background:#10291f;color:#c4f2db}
+pre{white-space:pre-wrap;overflow:auto;background:#07101d;border:1px solid #263b57;border-radius:12px;padding:17px 18px;color:#d9e9ff;line-height:1.65;font-size:14px;margin:12px 0}pre .comment{color:#7895b5}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid #293b54}th{color:#9fdfff;background:#14253a}
+ul,ol{padding-left:23px}li{margin:5px 0}.tag{display:inline-block;color:var(--green);font-size:11px;border:1px solid #2d755b;border-radius:6px;padding:1px 7px;margin-right:6px}
+.task{border:1px solid #38617b;background:linear-gradient(135deg,#102438,#151d35);border-radius:16px;padding:22px;margin-top:18px}.task h3{color:var(--cyan);margin:0 0 8px}.task textarea{width:100%;min-height:110px;background:#07101d;color:#dceaff;border:1px solid #344b68;border-radius:10px;padding:12px;font:13px/1.6 Consolas,monospace;resize:vertical}.task button{border:0;background:linear-gradient(90deg,var(--cyan),#9e9bff);color:#06101d;font-weight:800;padding:9px 15px;border-radius:9px;cursor:pointer;margin-top:9px}.answer{display:none;margin-top:12px;color:#b8cbe2;background:#0a1525;border-radius:9px;padding:12px}
+details{background:#0b1727;border:1px solid #263a54;border-radius:10px;padding:12px 15px;margin:10px 0}summary{cursor:pointer;color:#bfeaff;font-weight:600}
+footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;color:#7186a5;font-size:13px}
+.topbtn{position:fixed;right:22px;bottom:22px;border:1px solid #42617f;background:#14243a;color:#dff7ff;border-radius:50%;width:44px;height:44px;cursor:pointer;box-shadow:var(--shadow)}
+.mobilebar{display:none}
+@media(max-width:850px){.layout{display:block}.sidebar{position:fixed;z-index:10;left:-310px;width:290px;transition:.25s}.sidebar.open{left:0}.mobilebar{display:flex;position:sticky;top:0;z-index:9;background:#091321eF;border-bottom:1px solid var(--line);padding:10px 16px;align-items:center;gap:12px}.mobilebar button{background:#172940;color:white;border:1px solid var(--line);padding:7px 11px;border-radius:8px}.mobilebar strong{letter-spacing:1px}main{padding:25px 18px 80px}.hero{padding:28px 22px}.two{grid-template-columns:1fr}.chapter-head h2{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="mobilebar"><button onclick="document.querySelector('.sidebar').classList.toggle('open')">☰ 課程目錄</button><strong>PyNova</strong></div>
+<div class="layout">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">Py</div><div><strong>PyNova</strong><small>派諾瓦｜從零開始學 Python</small></div></div>
+ <div class="progressbox"><div style="display:flex;justify-content:space-between"><strong style="font-size:13px">學習進度</strong><small id="progressText" class="muted">0 / 17 章</small></div><div class="progressline"><span id="progressBar"></span></div><small class="muted">點選章節即可標記已讀</small></div>
+ <div class="navlabel">FOUNDATION / 基礎篇</div>
+ <nav class="nav" id="nav">
+ <a href="#ch00"><span class="num">00</span>課程總覽</a>
+ <a href="#ch01"><span class="num">01</span>環境與第一支程式</a>
+ <a href="#ch02"><span class="num">02</span>基本語法與程式閱讀</a>
+ <a href="#ch03"><span class="num">03</span>變數與資料型態</a>
+ <a href="#ch04"><span class="num">04</span>輸入、輸出與運算</a>
+ <a href="#ch05"><span class="num">05</span>條件判斷</a>
+ <a href="#ch06"><span class="num">06</span>迴圈</a>
+ <a href="#ch07"><span class="num">07</span>字串處理</a>
+ <div class="navlabel">DATA & LOGIC / 資料與邏輯</div>
+ <a href="#ch08"><span class="num">08</span>四大集合資料型態</a>
+ <a href="#ch09"><span class="num">09</span>集合進階與資料整理</a>
+ <a href="#ch10"><span class="num">10</span>函式</a>
+ <a href="#ch11"><span class="num">11</span>錯誤處理與除錯</a>
+ <a href="#ch12"><span class="num">12</span>檔案與資料夾</a>
+ <a href="#ch13"><span class="num">13</span>JSON 與 CSV</a>
+ <div class="navlabel">PRACTICE / 應用篇</div>
+ <a href="#ch14"><span class="num">14</span>Module 與標準函式庫</a>
+ <a href="#ch15"><span class="num">15</span>整合實作專題</a>
+ <a href="#ch16"><span class="num">16</span>進階選修與延伸</a>
+ </nav>
+</aside>
+<main>
+<header class="hero" id="ch00">
+ <div class="eyebrow">A PRACTICAL PYTHON LEARNING JOURNEY</div>
+ <h1>Python <span>從零開始</span></h1>
+ <p>從第一個 print 開始，逐步學會變數、判斷、迴圈、資料整理、函式、檔案讀寫，最後完成真正能使用的小工具。這是一份可以跟著操作、反覆練習的完整課程網站。</p>
+ <div class="pills"><span class="pill">17 個章節</span><span class="pill">觀念＋範例＋實作</span><span class="pill">繁體中文教學</span><span class="pill">循序漸進</span></div>
+</header>
+<section>
+ <div class="card">
+  <h3>怎麼使用這份課程？</h3>
+  <div class="two">
+   <div><h4>① 先理解，再動手</h4><p class="muted">先看懂每個語法在做什麼，不必急著背誦。能解釋程式為什麼這樣寫，比背下答案重要。</p></div>
+   <div><h4>② 每章只攻克一個實作任務</h4><p class="muted">每一章安排一題整合型實作。寫完貼上來，我們逐行檢查、除錯，再進入下一章。</p></div>
+   <div><h4>③ 錯誤是學習的一部分</h4><p class="muted">看到錯誤訊息先別慌，從錯誤類型、行數與變數內容找原因。</p></div>
+   <div><h4>④ 熟悉的內容快速複習</h4><p class="muted">已學過的 List、Dictionary、函式、CSV 等會放回正確章節，補齊基礎脈絡並加深應用。</p></div>
+  </div>
+  <div class="callout">建議學習順序：每次一章。看完觀念與範例後，完成本章唯一的實作題，再進入下一章。</div>
+ </div>
+</section>
+
+<section id="ch01">
+ <div class="chapter-head"><span class="chapter-no">CH 01</span><div><h2>環境與第一支程式</h2><p>認識 Python、程式碼、編輯器，以及如何讓程式真正跑起來。</p></div></div>
+ <div class="card"><h3>1. Python 是什麼？</h3><p>Python 是一種程式語言。我們用它寫下清楚的指令，讓電腦依照指令執行工作，例如計算數字、整理資料、讀取檔案、製作報表或建立網站。</p><p>可以把程式想成一份「給電腦看的食譜」：步驟必須清楚，電腦才知道先做什麼、接著做什麼。</p>
+ <div class="callout">程式語言不是讓電腦猜我們的意思，而是把需求拆成電腦能執行的明確步驟。</div>
+ <h4>Python 程式通常怎麼執行？</h4><ol><li>使用編輯器撰寫程式碼。</li><li>將程式存成 <code>.py</code> 檔案，例如 <code>hello.py</code>。</li><li>透過 Python 解譯器執行檔案。</li><li>查看執行結果，必要時修改程式。</li></ol>
+ <p>常見編輯器包括 VS Code、Thonny、PyCharm；初學者也可以使用線上 Python 編輯器，不一定要先完成複雜設定。</p></div>
+ <div class="card"><h3>2. 第一個指令：print()</h3><p><code>print()</code> 的工作是把內容顯示在螢幕上。括號裡放想顯示的內容。</p>
+ <pre>print("Hello, Python!")
+print("我正在學習程式設計")
+print(2026)</pre>
+ <p>執行結果：</p><pre>Hello, Python!
+我正在學習程式設計
+2026</pre>
+ <ul><li>文字通常放在引號內，例如 <code>"Hello"</code>。</li><li>數字可以直接寫，例如 <code>2026</code>。</li><li>每一行指令會依照程式順序執行，通常由上往下。</li></ul></div>
+ <div class="task"><h3>本章實作｜我的第一支 Python 程式</h3><p>請寫一支程式，使用 <code>print()</code> 輸出以下三行文字。注意：每一行都要各自顯示。</p><pre>Hello Python
+我正在從零開始學 Python
+這是我的第一支程式</pre><textarea placeholder="把你的 Python 程式碼寫在這裡……"></textarea><button onclick="this.nextElementSibling.style.display='block'">查看提示</button><div class="answer">提示：使用三個 <code>print()</code>，每一個括號內放一行文字，文字記得加上引號。</div></div>
+</section>
+
+<section id="ch02">
+ <div class="chapter-head"><span class="chapter-no">CH 02</span><div><h2>基本語法與程式閱讀</h2><p>看懂程式的基本規則，建立不容易出錯的書寫習慣。</p></div></div>
+ <div class="card"><h3>1. 程式由上而下執行</h3><pre>print("第一步")
+print("第二步")
+print("第三步")</pre><p>一般情況下，Python 會依照程式碼順序執行。若有條件判斷或迴圈，才會依規則跳過或重複部分程式。</p></div>
+ <div class="two"><div class="card"><h3>2. 大小寫有差別</h3><p><code>print</code> 是正確寫法；<code>Print</code>、<code>PRINT</code> 都不是同一個名稱。Python 對大小寫敏感。</p></div><div class="card"><h3>3. 註解</h3><pre># 這一行是註解，不會執行
+print("開始練習")</pre><p>使用 <code>#</code> 寫註解，說明程式目的或提醒自己。</p></div></div>
+ <div class="card"><h3>4. 縮排很重要</h3><p>Python 使用縮排表示程式區塊。通常使用 4 個空格，不要任意混用 Tab 與空格。</p><pre>if 5 > 3:
+    print("條件成立")
+    print("這兩行都在 if 裡面")</pre><div class="callout warn">縮排錯誤可能出現 <code>IndentationError</code>。冒號 <code>:</code> 後面通常代表下一行要開始一個縮排區塊。</div></div>
+ <div class="card"><h3>5. 常見語法錯誤</h3><table><tr><th>錯誤</th><th>常見原因</th><th>檢查方向</th></tr><tr><td>SyntaxError</td><td>語法不符合規則</td><td>括號、引號、冒號是否完整</td></tr><tr><td>IndentationError</td><td>縮排不正確</td><td>區塊內是否一致縮排</td></tr><tr><td>NameError</td><td>使用不存在的名稱</td><td>變數名稱是否拼錯或尚未建立</td></tr></table></div>
+ <div class="task"><h3>本章實作｜修正程式</h3><p>下面程式有語法問題。請修正它，讓程式依序印出「開始學習」與「每天進步一點」。</p><pre>print("開始學習)
+    print("每天進步一點")</pre><textarea placeholder="寫出修正後的完整程式碼……"></textarea></div>
+</section>
+
+<section id="ch03">
+ <div class="chapter-head"><span class="chapter-no">CH 03</span><div><h2>變數與基本資料型態</h2><p>讓程式記住資料，並知道每一筆資料是什麼類型。</p></div></div>
+ <div class="card"><h3>1. 變數是什麼？</h3><p>變數可以想像成貼有名稱的收納盒，用來保存資料。使用 <code>=</code> 將右邊的值指定給左邊的變數。</p><pre>name = "小安"
+age = 18
+height = 165.5
+is_student = True
+
+print(name)
+print(age)</pre><p><code>=</code> 在這裡是「指定」，不是數學上的相等比較。</p></div>
+ <div class="card"><h3>2. 常見資料型態</h3><table><tr><th>型態</th><th>用途</th><th>範例</th></tr><tr><td><code>int</code></td><td>整數</td><td><code>age = 18</code></td></tr><tr><td><code>float</code></td><td>小數</td><td><code>price = 39.5</code></td></tr><tr><td><code>str</code></td><td>文字字串</td><td><code>name = "Amy"</code></td></tr><tr><td><code>bool</code></td><td>真假值</td><td><code>is_open = True</code></td></tr><tr><td><code>NoneType</code></td><td>目前沒有值</td><td><code>result = None</code></td></tr></table><p>使用 <code>type()</code> 查看資料型態：</p><pre>score = 95
+print(type(score))  # &lt;class 'int'&gt;</pre></div>
+ <div class="two"><div class="card"><h3>3. 變數命名規則</h3><ul><li>可使用英文字母、數字、底線。</li><li>不能以數字開頭。</li><li>大小寫不同視為不同名稱。</li><li>避免使用 Python 保留字。</li><li>建議使用有意義的名稱，如 <code>total_price</code>。</li></ul></div><div class="card"><h3>4. 型態轉換</h3><pre>age_text = "20"
+age = int(age_text)
+
+price = float("19.5")
+message = str(100)</pre><p>常見轉換：<code>int()</code>、<code>float()</code>、<code>str()</code>、<code>bool()</code>。轉換必須符合資料內容，否則可能發生 <code>ValueError</code>。</p></div></div>
+ <div class="task"><h3>本章實作｜建立個人資料變數</h3><p>建立 4 個變數：暱稱（文字）、年齡（整數）、身高（小數）、是否正在學 Python（布林值）。再用 <code>print()</code> 印出每個變數及其 <code>type()</code>。</p><textarea placeholder="寫出完整程式碼……"></textarea></div>
+</section>
+
+<section id="ch04">
+ <div class="chapter-head"><span class="chapter-no">CH 04</span><div><h2>輸入、輸出與運算</h2><p>讓使用者輸入資料，讓程式計算並回覆結果。</p></div></div>
+ <div class="card"><h3>1. input() 接收輸入</h3><pre>name = input("請輸入姓名：")
+print("你好，" + name)</pre><div class="callout warn"><code>input()</code> 取得的內容一律是字串 <code>str</code>。如果要拿來計算，必須先轉成數字。</div><pre>age = int(input("請輸入年齡："))
+print(age + 1)</pre></div>
+ <div class="card"><h3>2. 算術運算子</h3><table><tr><th>運算</th><th>符號</th><th>範例</th><th>結果</th></tr><tr><td>加</td><td><code>+</code></td><td><code>8 + 3</code></td><td>11</td></tr><tr><td>減</td><td><code>-</code></td><td><code>8 - 3</code></td><td>5</td></tr><tr><td>乘</td><td><code>*</code></td><td><code>8 * 3</code></td><td>24</td></tr><tr><td>除</td><td><code>/</code></td><td><code>8 / 3</code></td><td>2.666…</td></tr><tr><td>整除</td><td><code>//</code></td><td><code>8 // 3</code></td><td>2</td></tr><tr><td>餘數</td><td><code>%</code></td><td><code>8 % 3</code></td><td>2</td></tr><tr><td>次方</td><td><code>**</code></td><td><code>2 ** 3</code></td><td>8</td></tr></table></div>
+ <div class="two"><div class="card"><h3>3. 比較運算</h3><p><code>==</code> 相等、<code>!=</code> 不相等、<code>&gt;</code> 大於、<code>&lt;</code> 小於、<code>&gt;=</code> 大於等於、<code>&lt;=</code> 小於等於。結果是 <code>True</code> 或 <code>False</code>。</p></div><div class="card"><h3>4. 邏輯運算</h3><p><code>and</code>：兩邊都成立；<code>or</code>：至少一邊成立；<code>not</code>：反轉真假值。</p><pre>age = 20
+has_ticket = True
+print(age >= 18 and has_ticket)</pre></div></div>
+ <div class="card"><h3>5. f-string 格式化</h3><p>在字串前加 <code>f</code>，即可在大括號中放入變數或運算式。</p><pre>name = "小安"
+score = 92
+print(f"{name} 的成績是 {score} 分")
+print(f"下一次目標：{score + 3} 分")</pre></div>
+ <div class="task"><h3>本章實作｜簡易購物金額計算器</h3><p>請讓使用者輸入商品單價與購買數量，計算總金額，再用 f-string 顯示「購買數量、單價、總金額」。輸入的數字要能正確參與計算。</p><textarea placeholder="寫出完整程式碼……"></textarea></div>
+</section>
+
+<section id="ch05">
+ <div class="chapter-head"><span class="chapter-no">CH 05</span><div><h2>條件判斷</h2><p>讓程式根據不同情況，做出不同決定。</p></div></div>
+ <div class="card"><h3>1. if / elif / else</h3><pre>score = 82
+
+if score >= 90:
+    print("優秀")
+elif score >= 60:
+    print("及格")
+else:
+    print("需要加油")</pre><p>Python 由上往下檢查條件，遇到第一個成立的分支就執行該區塊，其餘分支略過。</p></div>
+ <div class="card"><h3>2. 多條件與巢狀判斷</h3><pre>age = 22
+has_id = True
+
+if age >= 18 and has_id:
+    print("可以進入")
+else:
+    print("無法進入")</pre><p>當判斷規則很複雜時，可以把條件拆開，或在 <code>if</code> 裡面再放另一個 <code>if</code>。但巢狀太深會降低可讀性。</p></div>
+ <div class="card"><h3>3. 常見陷阱</h3><ul><li><code>=</code> 是指定值；<code>==</code> 才是比較是否相等。</li><li>條件後面要有冒號 <code>:</code>。</li><li>條件成立後的程式必須縮排。</li><li>注意條件順序，例如分數先判斷 90 分以上，再判斷 60 分以上。</li></ul></div>
+ <div class="task"><h3>本章實作｜成績等級判斷器</h3><p>讓使用者輸入 0～100 的分數。小於 0 或大於 100 顯示「分數輸入錯誤」；90 以上為 A、80～89 為 B、70～79 為 C、60～69 為 D、未滿 60 為 F。請使用 if / elif / else 完成。</p><textarea placeholder="寫出完整程式碼……"></textarea></div>
+</section>
+
+<section id="ch06">
+ <div class="chapter-head"><span class="chapter-no">CH 06</span><div><h2>迴圈</h2><p>讓重複工作自動執行，學會 for、while 與流程控制。</p></div></div>
+ <div class="card"><h3>1. for：逐一取出資料</h3><pre>for name in ["Amy", "Ben", "Cindy"]:
+    print(name)</pre><p><code>for</code> 適合已知要走訪的資料集合或重複次數。</p><h4>range()</h4><pre>for i in range(5):
+    print(i)       # 0, 1, 2, 3, 4
+
+for i in range(1, 6):
+    print(i)       # 1 到 5</pre><p><code>range(start, stop, step)</code> 的 stop 不包含在結果內。</p></div>
+ <div class="card"><h3>2. while：條件成立就重複</h3><pre>count = 1
+while count <= 3:
+    print(count)
+    count += 1</pre><div class="callout warn">while 迴圈要確認條件會在某個時候變成 False，否則可能形成無窮迴圈。</div></div>
+ <div class="two"><div class="card"><h3>3. break</h3><p>立即離開目前這一層迴圈。</p><pre>for n in range(10):
+    if n == 5:
+        break
+    print(n)</pre></div><div class="card"><h3>4. continue</h3><p>跳過本次剩餘內容，直接進入下一輪。</p><pre>for n in range(5):
+    if n == 2:
+        continue
+    print(n)</pre></div></div>
+ <div class="card"><h3>5. 累加器與計數器</h3><pre>total = 0
+for score in [80, 90, 75]:
+    total += score
+
+print(total)  # 245</pre><p>累加器負責持續加總；計數器則用來記錄符合條件的筆數。</p></div>
+ <div class="task"><h3>本章實作｜找出範圍內的數字總和</h3><p>讓使用者輸入一個正整數 n，使用迴圈計算 1 到 n 的總和，最後顯示結果。請處理 n 小於 1 的情況，並使用累加器完成，不直接使用公式。</p><textarea placeholder="寫出完整程式碼……"></textarea></div>
+</section>
+
+<section id="ch07">
+ <div class="chapter-head"><span class="chapter-no">CH 07</span><div><h2>字串處理</h2><p>掌握文字的索引、切片、清理、拆分與組合。</p></div></div>
+ <div class="card"><h3>1. 索引與切片</h3><pre>word = "PYTHON"
+print(word[0])     # P
+print(word[-1])    # N
+print(word[1:4])   # YTH
+print(word[:3])    # PYT
+print(word[3:])    # HON</pre><p>索引從 0 開始；負數索引從字串尾端往前數。切片的結束位置不包含在結果中。</p></div>
+ <div class="card"><h3>2. 常用字串方法</h3><table><tr><th>方法</th><th>用途</th><th>範例</th></tr><tr><td><code>strip()</code></td><td>去除前後空白</td><td><code>" hi ".strip()</code></td></tr><tr><td><code>lower()</code></td><td>轉小寫</td><td><code>"ABC".lower()</code></td></tr><tr><td><code>upper()</code></td><td>轉大寫</td><td><code>"abc".upper()</code></td></tr><tr><td><code>replace(a,b)</code></td><td>取代文字</td><td><code>"a-b".replace("-", "/")</code></td></tr><tr><td><code>split()</code></td><td>拆成 List</td><td><code>"a,b".split(",")</code></td></tr><tr><td><code>join()</code></td><td>合併字串</td><td><code>",".join(["a","b"])</code></td></tr><tr><td><code>find()</code></td><td>尋找位置</td><td><code>"hello".find("e")</code></td></tr></table></div>
+ <div class="card"><h3>3. 字串不可直接修改</h3><p>字串是 immutable（不可變）資料型態。像 <code>text[0] = "A"</code> 會出錯；若要改變內容，應建立新的字串。</p><pre>text = "python"
+text = "P" + text[1:]
+print(text)  # Python</pre></div>
+ <div class="task"><h3>本章實作｜文字清理與統計</h3><p>給定一段文字 <code>"  Python is Fun, Python is useful!  "</code>，先去除前後空白，再統一轉成小寫，將逗號與驚嘆號替換掉，最後用 split 拆成單字 List，並印出單字數量與整理後的單字清單。</p><textarea placeholder="寫出完整程式碼……"></textarea></div>
+</section>
+
+<section id="ch08">
+ <div class="chapter-head"><span class="chapter-no">CH 08</span><div><h2>四大集合資料型態</h2><p>用不同容器保存多筆資料，理解各自的特性與使用時機。</p></div></div>
+ <div class="card"><h3>1. List：有順序、可修改、可重複</h3><pre>fruits = ["蘋果", "香蕉", "蘋果"]
+fruits.append("芭樂")
+fruits[0] = "水梨"
+print(fruits)</pre><p>常用方法：<code>append()</code>、<code>extend()</code>、<code>insert()</code>、<code>remove()</code>、<code>pop()</code>、<code>clear()</code>。</p></div>
+ <div class="card"><h3>2. Tuple：有順序、不可修改</h3><pre>point = (10, 20)
+print(point[0])
+
+single = (10,)  # 單一元素 Tuple，逗號不能少</pre><p>適合保存不希望被修改的一組資料。</p></div>
+ <div class="card"><h3>3. Set：不重複、沒有索引順序</h3><pre>numbers = {1, 2, 2, 3}
+numbers.add(4)
+print(numbers)  # 重複的 2 只保留一個
+
+empty_set = set()  # {} 是空 Dictionary</pre><p>常用集合運算：聯集 <code>|</code>、交集 <code>&amp;</code>、差集 <code>-</code>、對稱差集 <code>^</code>。</p></div>
+ <div class="card"><h3>4. Dictionary：Key 對應 Value</h3><pre>student = {
+    "name": "小安",
+    "score": 92
+}
+print(student["name"])
+print(student.get("age", 0))
+student["score"] = 95
+student["class"] = "六年一班"</pre><p>常用方法：<code>keys()</code>、<code>values()</code>、<code>items()</code>、<code>get()</code>、<code>update()</code>、<code>pop()</code>、<code>setdefault()</code>。</p></div>
+ <div class="card"><h3>四種型態比較</h3><table><tr><th>型態</th><th>有順序</th><th>可修改</th><th>可重複</th><th>常見用途</th></tr><tr><td>List</td><td>是</td><td>是</td><td>是</td><td>一串需要調整的資料</td></tr><tr><td>Tuple</td><td>是</td><td>否</td><td>是</td><td>固定組合資料</td></tr><tr><td>Set</td><td>否（不依賴索引順序）</td><td>是</td><td>否</td><td>去重、集合比較</td></tr><tr><td>Dictionary</td><td>保留插入順序</td><td>是</td><td>Key 不重複</td><td>欄位名稱對應資料</td></tr></table></div>
+ <div class="task"><h3>本章實作｜學生資料管理</h3><p>建立一個 Dictionary，保存三位學生的姓名與分數（可用姓名當 Key）。完成：新增一位學生、修改其中一位分數、印出所有學生及分數，最後計算平均分數。</p><textarea placeholder="寫出完整程式碼……"></textarea></div>
+</section>
+
+<section id="ch09">
+ <div class="chapter-head"><span class="chapter-no">CH 09</span><div><h2>集合進階與資料整理</h2><p>把 List、Dictionary 與迴圈結合，處理真實資料。</p></div></div>
+ <div class="card"><h3>1. Iterable 與走訪資料</h3><p>可迭代物件（Iterable）是能逐一取出元素的資料，例如 List、Tuple、Set、Dictionary、字串與 range。</p><pre>scores = [80, 90, 75]
+for score in scores:
+    print(score)</pre></div>
+ <div class="card"><h3>2. enumerate() 同時取得索引與值</h3><pre>names = ["Amy", "Ben", "Cindy"]
+for index, name in enumerate(names):
+    print(index, name)
+
+for index, name in enumerate(names, start=1):
+    print(index, name)</pre></div>
+ <div class="card"><h3>3. range(len()) 與修改元素</h3><pre>scores = [70, 80, 90]
+for i in range(len(scores)):
+    scores[i] += 5
+print(scores)</pre><p>若需要依照索引修改 List 元素，可以使用這種寫法；若只讀取資料，直接 <code>for item in list</code> 通常更簡潔。</p></div>
+ <div class="card"><h3>4. 巢狀 List 與二維資料</h3><pre>students = [
+    ["Amy", 85],
+    ["Ben", 92],
+    ["Cindy", 78]
+]
+for student in students:
+    name = student[0]
+    score = student[1]
+    print(name, score)</pre><p>二維 List 可以想成表格：外層代表每一列，內層代表該列的欄位。</p></div>
+ <div class="card"><h3>5. List Comprehension</h3><p>用簡潔語法建立新的 List。</p><pre>numbers = [1, 2, 3, 4, 5]
+squares = [n ** 2 for n in numbers]
+evens = [n for n in numbers if n % 2 == 0]
+labels = ["及格" if n >= 60 else "不及格" for n in [80, 55]]</pre><p>基本結構：<code>[運算結果 for 變數 in 可迭代資料 if 條件]</code>。若需要 if-else，放在運算結果的位置。</p></div>
+ <div class="two"><div class="card"><h3>6. Dictionary / Set Comprehension</h3><pre>squares = {n: n*n for n in range(1, 4)}
+unique_lengths = {len(x) for x in ["cat", "dog", "bird"]}</pre></div><div class="card"><h3>7. 常用統計與排序</h3><pre>scores = [80, 90, 75]
+print(sum(scores))
+print(max(scores))
+print(min(scores))
+print(len(scores))
+print(sorted(scores, reverse=True))</pre><p><code>sorted()</code> 會回傳新 List；<code>list.sort()</code> 會直接修改原 List。</p></div></div>
+ <div class="card"><h3>8. 巢狀資料展平與去重</h3><pre>matrix = [[1, 2], [3, 4], [5, 6]]
+flat = [n for row in matrix for n in row]
+
+items = ["A", "B", "A", "C"]
+unique = list(dict.fromkeys(items))  # 去重並保留原順序</pre></div>
+ <div class="task"><h3>本章實作｜成績資料整理報表</h3><p>給定學生資料：<code>[["Amy", 85], ["Ben", 92], ["Cindy", 58], ["David", 76]]</code>。請整理出每位學生的姓名、分數與及格狀態，計算全班平均分數，並找出最高分學生。請使用迴圈或 Comprehension，並正確處理 <code>max(key=...)</code> 的概念。</p><textarea placeholder="寫出完整程式碼……"></textarea></div>
+</section>
+
+<section id="ch10">
+ <div class="chapter-head"><span class="chapter-no">CH 10</span><div><h2>函式</h2><p>把程式拆成可重複使用的小單位，讓程式更清楚、更好維護。</p></div></div>
+ <div class="card"><h3>1. 定義與呼叫函式</h3><pre>def greet(name):
+    print(f"你好，{name}")
+
+greet("Amy")</pre><p><code>def</code> 用來定義函式；函式定義完成後，要呼叫才會執行。</p></div>
+ <div class="card"><h3>2. return 與 print 的差異</h3><pre>def add(a, b):
+    return a + b
+
+result = add(3, 5)
+print(result)</pre><ul><li><code>print()</code>：把資訊顯示出來。</li><li><code>return</code>：把結果交回呼叫函式的位置，讓後續程式繼續使用。</li></ul><div class="callout">若函式沒有寫 return，預設回傳 <code>None</code>。</div></div>
+ <div class="card"><h3>3. 參數種類</h3><pre>def introduce(name, age=18):
+    return f"{name}，{age} 歲"
+
+print(introduce("Amy"))
+print(introduce(age=20, name="Ben"))</pre><p>可使用位置參數、關鍵字參數與預設參數。呼叫時要注意參數順序與必填條件。</p></div>
+ <div class="two"><div class="card"><h3>4. *args</h3><pre>def total(*args):
+    return sum(args)
+
+print(total(10, 20, 30))</pre><p>把多個位置參數收集成 Tuple。</p></div><div class="card"><h3>5. **kwargs</h3><pre>def show_info(**kwargs):
+    for key, value in kwargs.items():
+        print(key, value)
+
+show_info(name="Amy", age=20)</pre><p>把多個關鍵字參數收集成 Dictionary。</p></div></div>
+ <div class="card"><h3>6. 變數作用範圍與 LEGB</h3><p>Python 尋找名稱時，大致依序查看：Local（區域）、Enclosing（外層函式）、Global（全域）、Built-in（內建）。函式內建立的區域變數，通常無法在函式外直接使用。</p><pre>message = "全域"
+
+def show():
+    message = "區域"
+    print(message)
+
+show()          # 區域
+print(message)  # 全域</pre></div>
+ <div class="card"><h3>7. lambda、map、filter</h3><pre>numbers = [1, 2, 3, 4]
+squares = list(map(lambda n: n*n, numbers))
+evens = list(filter(lambda n: n % 2 == 0, numbers))</pre><p><code>lambda</code> 適合簡短匿名函式；<code>map()</code> 對每個元素套用函式；<code>filter()</code> 保留符合條件的元素。複雜邏輯通常使用一般 <code>def</code> 更清楚。</p></div>
+ <div class="task"><h3>本章實作｜建立成績分析函式</h3><p>請設計一個函式 <code>analyze_scores(scores)</code>，接收一個分數 List，回傳 Dictionary，至少包含總分、平均、最高分、最低分與及格人數。函式內不可只 print，必須 return 結果；並測試呼叫兩組不同資料。</p><textarea placeholder="寫出完整程式碼……"></textarea></div>
+</section>
+
+<section id="ch11">
+ <div class="chapter-head"><span class="chapter-no">CH 11</span><div><h2>錯誤處理與除錯</h2><p>學會讀懂錯誤訊息，讓程式遇到問題時能妥善處理。</p></div></div>
+ <div class="card"><h3>1. 常見錯誤類型</h3><table><tr><th>錯誤名稱</th><th>典型情況</th></tr><tr><td><code>SyntaxError</code></td><td>語法錯誤，例如括號或引號未完成</td></tr><tr><td><code>TypeError</code></td><td>資料型態不支援該操作</td></tr><tr><td><code>ValueError</code></td><td>型態可轉換，但內容不合法</td></tr><tr><td><code>NameError</code></td><td>變數或名稱不存在</td></tr><tr><td><code>IndexError</code></td><td>List 索引超出範圍</td></tr><tr><td><code>KeyError</code></td><td>Dictionary 找不到指定 Key</td></tr><tr><td><code>ZeroDivisionError</code></td><td>除以零</td></tr><tr><td><code>FileNotFoundError</code></td><td>找不到指定檔案</td></tr></table></div>
+ <div class="card"><h3>2. try / except</h3><pre>try:
+    age = int(input("請輸入年齡："))
+    print(age)
+except ValueError:
+    print("請輸入整數")</pre><p>把可能發生錯誤的程式放在 <code>try</code>，用 <code>except</code> 指定要處理的錯誤類型。</p></div>
+ <div class="card"><h3>3. else / finally / raise</h3><pre>try:
+    number = int("123")
+except ValueError:
+    print("轉換失敗")
+else:
+    print("轉換成功", number)
+finally:
+    print("這段一定會執行")</pre><p><code>else</code> 在沒有發生例外時執行；<code>finally</code> 通常用於清理工作；<code>raise</code> 可以主動拋出例外。</p><pre>def withdraw(balance, amount):
+    if amount <= 0:
+        raise ValueError("提款金額必須大於 0")
+    if amount > balance:
+        raise ValueError("餘額不足")
+    return balance - amount</pre></div>
+ <div class="callout warn">不建議一律使用空白的 <code>except:</code> 把所有錯誤吞掉。應盡量捕捉預期的例外，保留問題線索。</div>
+ <div class="task"><h3>本章實作｜安全除法計算器</h3><p>讓使用者輸入兩個數字並計算第一個數字除以第二個數字。請使用 try / except 分別處理輸入不是數字，以及除數為 0 的情況；成功時顯示結果。</p><textarea placeholder="寫出完整程式碼……"></textarea></div>
+</section>
+
+<section id="ch12">
+ <div class="chapter-head"><span class="chapter-no">CH 12</span><div><h2>檔案與資料夾</h2><p>讓程式讀取、建立與更新電腦中的檔案。</p></div></div>
+ <div class="card"><h3>1. open() 與檔案模式</h3><table><tr><th>模式</th><th>用途</th><th>注意</th></tr><tr><td><code>"r"</code></td><td>讀取</td><td>檔案必須存在</td></tr><tr><td><code>"w"</code></td><td>寫入</td><td>原內容會被清空；不存在則建立</td></tr><tr><td><code>"a"</code></td><td>附加內容</td><td>從檔案尾端繼續寫</td></tr><tr><td><code>"x"</code></td><td>建立新檔</td><td>檔案已存在會報錯</td></tr></table></div>
+ <div class="card"><h3>2. 使用 with open</h3><pre>with open("notes.txt", "w", encoding="utf-8") as file:
+    file.write("第一行\\n")
+    file.write("第二行\\n")
+
+with open("notes.txt", "r", encoding="utf-8") as file:
+    content = file.read()
+    print(content)</pre><p>使用 <code>with</code> 可以在區塊結束後自動關閉檔案，通常比手動 close 更安全。</p></div>
+ <div class="card"><h3>3. 讀取方式</h3><pre>file.read()       # 全部讀取
+file.readline()   # 讀取一行
+file.readlines()  # 讀成 List，每行一個元素</pre><p>大型檔案可考慮逐行讀取，避免一次把所有內容載入記憶體。</p></div>
+ <div class="card"><h3>4. 路徑與編碼</h3><p>相對路徑是相對於程式目前的工作目錄；絕對路徑則包含完整位置。文字檔常使用 <code>encoding="utf-8"</code>，處理 Excel 匯出的 CSV 時可能會用到 <code>utf-8-sig</code>。</p><pre>from pathlib import Path
+
+folder = Path("data")
+folder.mkdir(exist_ok=True)
+file_path = folder / "notes.txt"
+print(file_path.exists())</pre></div>
+ <div class="task"><h3>本章實作｜簡易記事本</h3><p>請寫一個程式，讓使用者輸入一段記事，使用附加模式 <code>"a"</code> 寫入 <code>memo.txt</code>，再重新讀取檔案並印出全部記事。使用 <code>with open</code> 與 UTF-8 編碼。</p><textarea placeholder="寫出完整程式碼……"></textarea></div>
+</section>
+
+<section id="ch13">
+ <div class="chapter-head"><span class="chapter-no">CH 13</span><div><h2>JSON 與 CSV</h2><p>處理常見資料交換格式，將程式資料保存或整理成表格。</p></div></div>
+ <div class="card"><h3>1. JSON：適合保存結構化資料</h3><p>JSON 常用於設定檔、API 資料與巢狀資料。Python 的 Dictionary、List 等資料可轉成 JSON。</p><pre>import json
+
+student = {
+    "name": "Amy",
+    "score": 92,
+    "subjects": ["國文", "英文"]
+}
+
+with open("student.json", "w", encoding="utf-8") as file:
+    json.dump(student, file, ensure_ascii=False, indent=4)
+
+with open("student.json", "r", encoding="utf-8") as file:
+    data = json.load(file)
+    print(data["name"])</pre><p><code>dump()</code> 寫入檔案；<code>load()</code> 從檔案讀取；<code>dumps()</code> 轉成 JSON 字串；<code>loads()</code> 將 JSON 字串解析成 Python 資料。</p></div>
+ <div class="card"><h3>2. CSV：適合表格資料</h3><p>CSV 通常以逗號分隔欄位，每一列代表一筆資料。可用 Excel 或試算表軟體開啟。</p><pre>import csv
+
+rows = [
+    ["name", "score"],
+    ["Amy", 92],
+    ["Ben", 85]
+]
+
+with open("scores.csv", "w", newline="", encoding="utf-8-sig") as file:
+    writer = csv.writer(file)
+    writer.writerows(rows)</pre><p>寫入 CSV 時常使用 <code>newline=""</code>，可避免部分環境出現多餘空白列；<code>utf-8-sig</code> 有助於 Excel 正確辨識中文編碼。</p></div>
+ <div class="card"><h3>3. DictReader / DictWriter</h3><pre>import csv
+
+with open("scores.csv", "r", newline="", encoding="utf-8-sig") as file:
+    reader = csv.DictReader(file)
+    for row in reader:
+        row["score"] = int(row["score"])
+        print(row["name"], row["score"])
+
+with open("result.csv", "w", newline="", encoding="utf-8-sig") as file:
+    fieldnames = ["name", "score", "status"]
+    writer = csv.DictWriter(file, fieldnames=fieldnames)
+    writer.writeheader()
+    writer.writerow({"name": "Amy", "score": 92, "status": "及格"})</pre><div class="callout">CSV 讀進來的欄位通常是字串。要計算分數、金額或數量時，記得轉成 <code>int</code> 或 <code>float</code>。</div></div>
+ <div class="card"><h3>4. JSON 與 CSV 怎麼選？</h3><table><tr><th>比較</th><th>JSON</th><th>CSV</th></tr><tr><td>資料結構</td><td>可巢狀、可保存 List / Dictionary</td><td>偏向列與欄的表格</td></tr><tr><td>適合用途</td><td>設定、API、階層資料</td><td>報表、試算表、資料交換</td></tr><tr><td>讀取工具</td><td><code>json</code></td><td><code>csv</code></td></tr></table></div>
+ <div class="task"><h3>本章實作｜CSV 學生成績分析系統</h3><p>建立或讀取一個學生 CSV 檔，欄位至少包含姓名與三科成績。使用 <code>DictReader</code> 讀取並將分數轉成數字，計算每位學生總分、平均與及格狀態，找出平均最高者，再用 <code>DictWriter</code> 寫出結果 CSV。請注意平均數計算與欄位名稱。</p><textarea placeholder="寫出完整程式碼……"></textarea></div>
+</section>
+
+<section id="ch14">
+ <div class="chapter-head"><span class="chapter-no">CH 14</span><div><h2>Module、套件與標準函式庫</h2><p>善用別人寫好的工具，不必每件事都從頭打造。</p></div></div>
+ <div class="card"><h3>1. import 是什麼？</h3><p>Module（模組）可以把它想成一個工具箱。使用 <code>import</code> 載入模組，就能使用裡面已經寫好的功能。</p><pre>import math
+print(math.sqrt(25))
+
+import random
+print(random.randint(1, 6))</pre><p>也可以使用 <code>from 模組 import 功能</code>，或使用 <code>as</code> 設定別名。</p><pre>from math import pi
+import statistics as stats
+print(pi)
+print(stats.mean([80, 90, 100]))</pre></div>
+ <div class="card"><h3>2. 常用標準函式庫</h3><table><tr><th>模組</th><th>用途</th><th>常見功能</th></tr><tr><td><code>random</code></td><td>隨機功能</td><td><code>randint()</code>、<code>choice()</code>、<code>shuffle()</code></td></tr><tr><td><code>time</code></td><td>時間與暫停</td><td><code>sleep()</code>、<code>time()</code></td></tr><tr><td><code>datetime</code></td><td>日期時間</td><td><code>date.today()</code>、<code>datetime.now()</code>、<code>strftime()</code></td></tr><tr><td><code>math</code></td><td>數學運算</td><td><code>sqrt()</code>、<code>ceil()</code>、<code>floor()</code>、<code>pi</code></td></tr><tr><td><code>statistics</code></td><td>統計</td><td><code>mean()</code>、<code>median()</code>、<code>stdev()</code></td></tr><tr><td><code>pathlib</code></td><td>路徑操作</td><td><code>Path</code>、<code>exists()</code>、<code>mkdir()</code></td></tr><tr><td><code>os</code></td><td>作業系統功能</td><td>環境、目錄等操作</td></tr></table></div>
+ <div class="card"><h3>3. random 範例</h3><pre>import random
+
+number = random.randint(1, 100)
+name = random.choice(["Amy", "Ben", "Cindy"])
+
+cards = [1, 2, 3, 4, 5]
+random.shuffle(cards)
+print(number, name, cards)</pre></div>
+ <div class="card"><h3>4. datetime 範例</h3><pre>from datetime import datetime, date
+
+today = date.today()
+now = datetime.now()
+
+print(today)
+print(now.strftime("%Y-%m-%d %H:%M:%S"))</pre></div>
+ <div class="task"><h3>本章實作｜抽籤小工具</h3><p>建立一份參加者姓名 List，使用 <code>random</code> 隨機抽出一位得獎者，並使用 <code>datetime</code> 顯示抽籤日期與時間。請確保每次執行有機會抽到不同結果。</p><textarea placeholder="寫出完整程式碼……"></textarea></div>
+</section>
+
+<section id="ch15">
+ <div class="chapter-head"><span class="chapter-no">CH 15</span><div><h2>整合實作專題</h2><p>把前面學過的語法串起來，完成可實際使用的小程式。</p></div></div>
+ <div class="card"><h3>專題一：猜數字遊戲</h3><p>結合 <code>random</code>、<code>while</code>、<code>if</code>、<code>input</code> 與型態轉換。</p><pre>import random
+
+answer = random.randint(1, 100)
+while True:
+    guess = int(input("猜一個 1～100 的數字："))
+    if guess == answer:
+        print("猜中了！")
+        break
+    elif guess < answer:
+        print("再大一點")
+    else:
+        print("再小一點")</pre><p class="muted">延伸：限制猜測次數、計算猜測次數、處理不合法輸入。</p></div>
+ <div class="card"><h3>專題二：學生資料管理</h3><p>使用 List + Dictionary 保存學生資料，函式負責新增、查詢、修改與刪除，最後計算平均分數與排名。</p></div>
+ <div class="card"><h3>專題三：CSV 報表自動產生器</h3><p>讀取來源 CSV → 清理欄位 → 將文字數字轉型 → 計算統計結果 → 找出異常或最高值 → 寫出新的報表。這個流程也能延伸到日常資料整理工作。</p></div>
+ <div class="card"><h3>專題四：JSON 資料保存工具</h3><p>讓使用者新增資料，將資料保存到 JSON；下次啟動時讀取舊資料，避免每次執行都從空白開始。</p></div>
+ <div class="card"><h3>專題五：資料夾整理助手</h3><p>使用 <code>pathlib</code> 掃描資料夾、讀取檔案副檔名，依類型建立子資料夾並整理檔案。實際移動檔案前，先用列印清單確認動作，避免誤移除資料。</p></div>
+ <div class="task"><h3>本章實作｜完成一個可重複使用的小工具</h3><p>選擇「學生資料管理」作為整合題：至少支援新增學生、列出全部學生、計算平均分數三項功能；使用函式拆分工作，資料以 List + Dictionary 保存。先完成基本功能，再逐步加上修改與刪除。</p><textarea placeholder="寫出程式架構或完整程式碼……"></textarea></div>
+</section>
+
+<section id="ch16">
+ <div class="chapter-head"><span class="chapter-no">CH 16</span><div><h2>進階選修與延伸</h2><p>完成基礎後，依照興趣選擇方向，將 Python 用在更多場景。</p></div></div>
+ <div class="card"><h3>1. OOP 物件導向</h3><p>把資料與相關功能組合成物件，適合大型或需要維護的程式。</p><pre>class Student:
+    def __init__(self, name, score):
+        self.name = name
+        self.score = score
+
+    def introduce(self):
+        return f"{self.name} 的分數是 {self.score}"
+
+student = Student("Amy", 92)
+print(student.introduce())</pre><p>重點概念：Class、Object、屬性、方法、建構子 <code>__init__</code>、繼承與封裝。</p></div>
+ <div class="card"><h3>2. Tkinter：圖形化介面</h3><p>讓程式不只在終端機輸入文字，也能出現視窗、按鈕、輸入框與表格。可用來製作桌面小工具。</p><pre>import tkinter as tk
+
+root = tk.Tk()
+root.title("我的第一個視窗")
+root.geometry("320x180")
+
+label = tk.Label(root, text="Hello Python")
+label.pack(pady=20)
+
+root.mainloop()</pre></div>
+ <div class="card"><h3>3. requests + BeautifulSoup：網頁資料擷取</h3><p><code>requests</code> 用來向網站發送 HTTP 請求；<code>BeautifulSoup</code> 用來解析 HTML。使用前應遵守網站服務條款、robots 規範與合理請求頻率，不擷取需要登入或未授權的資料。</p><pre>import requests
+from bs4 import BeautifulSoup
+
+url = "https://example.com"
+response = requests.get(url, timeout=10)
+response.raise_for_status()
+
+soup = BeautifulSoup(response.text, "html.parser")
+print(soup.title.get_text(strip=True))</pre></div>
+ <div class="two"><div class="card"><h3>4. matplotlib：資料視覺化</h3><pre>import matplotlib.pyplot as plt
+
+months = ["Jan", "Feb", "Mar"]
+sales = [100, 130, 115]
+
+plt.plot(months, sales, marker="o")
+plt.title("Monthly Sales")
+plt.show()</pre></div><div class="card"><h3>5. API 與 JSON</h3><p>API 是程式與服務交換資料的介面。常見流程：發送請求、檢查狀態碼、解析 JSON、整理需要的欄位。要妥善保管 API Key，不要直接公開在程式碼或版本庫。</p></div></div>
+ <div class="card"><h3>6. pandas / openpyxl：資料分析與 Excel</h3><p><code>pandas</code> 適合大量表格資料的篩選、合併、分組與統計；<code>openpyxl</code> 適合讀寫 Excel 活頁簿、工作表、儲存格與格式。</p><pre>import pandas as pd
+
+df = pd.DataFrame({
+    "name": ["Amy", "Ben", "Cindy"],
+    "score": [92, 85, 78]
+})
+print(df["score"].mean())</pre></div>
+ <div class="callout good">建議順序：先熟悉基礎語法與檔案處理，再依興趣選擇 Tkinter、網頁擷取、資料視覺化或 Excel 自動化。不需要一次全部學完。</div>
+ <div class="task"><h3>下一步｜選擇你的延伸方向</h3><p>完成基礎課程後，挑一個最想做的作品，例如桌面小工具、網頁資料整理、圖表報表或 Excel 自動化，再把它拆成小功能逐一完成。</p></div>
+</section>
+<footer>PyNova 派諾瓦｜從零開始學 Python<br>學習原則：理解觀念、動手實作、閱讀錯誤、持續迭代。</footer>
+</main>
+</div>
+<button class="topbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到頂部">↑</button>
+<script>
+const links=[...document.querySelectorAll('.nav a')];
+const sections=links.map(a=>document.querySelector(a.getAttribute('href')));
+const seen=new Set();
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   const id=entry.target.id;
+   links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));
+   if(id!=='ch00') seen.add(id);
+   document.getElementById('progressText').textContent=seen.size+' / 17 章';
+   document.getElementById('progressBar').style.width=(seen.size/17*100)+'%';
+  }
+ });
+},{rootMargin:'-20% 0px -65% 0px'});
+sections.forEach(s=>s&&observer.observe(s));
+links.forEach(a=>a.addEventListener('click',()=>document.querySelector('.sidebar').classList.remove('open')));
+</script>
+</body>
+</html>
